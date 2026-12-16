@@ -1,8 +1,24 @@
+import os
+from threading import Thread
+from flask import Flask
 from soltrade.wallet import find_balance
 from soltrade.config import config
 from soltrade.trading import start_trading
 from soltrade.log import log_general
 
+# --- بداية كود منع السكون على منصة Render ---
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Soltrade Bot is Running 24/7!"
+
+def keep_alive():
+    port = int(os.environ.get("PORT", 8080))
+    app.run(host='0.0.0.0', port=port)
+
+Thread(target=keep_alive, daemon=True).start()
+# --- نهاية كود منع السكون ---
 
 # Initialize configuration
 config()
